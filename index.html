@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoe Size Converter – India/UK, US, EU and foot length (cm) for men and women</title>
+<meta name="description" content="Free shoe size converter: convert India/UK, US, EU shoe sizes and foot length in cm for men and women, with a full size chart.">
+<style>
+:root{--b:#423A8E;--a:#00CCCD;--y:#FFC107;--r:#DC3545;--g:#198754;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:820px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+input,select{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.stat{background:#f2f1fa;border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{font-weight:500;display:flex;gap:6px;align-items:center;border:1px solid #cfd4dc;border-radius:9px;padding:8px 12px;cursor:pointer;margin:0}.seg input{width:auto;accent-color:var(--b)}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#10313a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.it{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.it h3{margin:0;font-size:1.02rem}.tag{display:inline-block;font-size:.76rem;background:#f1f3f4;border-radius:20px;padding:2px 9px;margin:0 4px 0 0}
+.it a{margin-top:auto}.hl td{background:#eef9f9;font-weight:700}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>👟 Shoe Size Converter</h1>
+<p class="lead">Convert India/UK, US and EU shoe sizes, or find your size from your foot length in cm – for men and women.</p>
+<div class="card"><div class="seg"><label><input type="radio" name="g" value="m" checked> Men</label><label><input type="radio" name="g" value="w"> Women</label></div>
+<div class="row" style="margin-top:12px"><div><label for="sys">I know my</label><select id="sys"><option value="uk">India / UK size</option><option value="us">US size</option><option value="eu">EU size</option><option value="cm">Foot length (cm)</option></select></div>
+<div><label for="v">Value</label><input id="v" type="number" step="0.5" value="8" inputmode="decimal"></div></div>
+<p class="note">Measure your foot: stand on paper, mark heel and longest toe, measure in cm. Measure in the evening and use the longer foot.</p></div>
+<div class="card" aria-live="polite"><div class="stats"><div class="stat"><span class="note">India / UK</span><b id="oUK">–</b></div><div class="stat"><span class="note">US</span><b id="oUS">–</b></div><div class="stat"><span class="note">EU</span><b id="oEU">–</b></div><div class="stat"><span class="note">Foot length</span><b id="oCM">–</b></div></div></div>
+<div class="card"><b id="chT">Size chart</b><table><thead><tr><th>India / UK</th><th>US</th><th>EU</th><th class="n">Foot (cm)</th></tr></thead><tbody id="ch"></tbody></table>
+<p class="note">Sizes are worked out from foot length with the common formulas (UK = 3 × foot length in inches − 23; US men − 22, US women − 21; and EU ≈ 1.27 × UK + 31.8, which matches typical retailer charts) and rounded to the nearest half size. Brands differ – always check the brand's own size chart before you buy.</p></div>
+<div class="card"><b>Shop with FashionDart</b><p class="note">Hand-picked products and buying guides.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://fashiondart.com/product-category/shoes/">Shoes at FashionDart</a> <a class="btn alt" href="https://fashiondart.com/product-category/men/">Men's fashion</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://fashiondart.com/">FashionDart</a>. <a href="https://github.com/krisikart-design/shoe-size-converter-india">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};var IN=2.54;
+function g(){return document.querySelector("input[name=g]:checked").value}
+function toCM(sys,v){var w=g()==="w";if(sys==="cm")return v;if(sys==="uk")return (v+23)/3*IN;if(sys==="us")return (v+(w?21:22))/3*IN;return ((v-31.8)/1.27+23)/3*IN;}
+function from(cm){var i=cm/IN,w=g()==="w";var uk=3*i-23;return {uk:uk,us:3*i-(w?21:22),eu:1.27*uk+31.8,cm:cm};}
+function h(x){return (Math.round(x*2)/2).toString()}
+function calc(){var v=+$("v").value;if(!v){return}var cm=toCM($("sys").value,v),s=from(cm);$("oUK").textContent=h(s.uk);$("oUS").textContent=h(s.us);$("oEU").textContent=Math.round(s.eu);$("oCM").textContent=cm.toFixed(1)+" cm";
+var rows="",start=g()==="w"?2:5,end=g()==="w"?9:12;for(var u=start;u<=end;u+=0.5){var c=(u+23)/3*IN,t=from(c),hl=Math.abs(u-Math.round(s.uk*2)/2)<0.01;rows+='<tr'+(hl?' class="hl"':'')+'><td>'+u+'</td><td>'+h(t.us)+'</td><td>'+Math.round(t.eu)+'</td><td class="n">'+c.toFixed(1)+'</td></tr>';}
+$("ch").innerHTML=rows;$("chT").textContent=(g()==="w"?"Women's":"Men's")+" size chart";}
+document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
+})();
+</script>
+</body>
+</html>
